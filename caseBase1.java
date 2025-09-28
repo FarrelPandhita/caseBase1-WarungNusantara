@@ -133,7 +133,6 @@ public class caseBase1 {
         System.out.println("================================================");
         System.out.println("         Terima Kasih Atas Kunjungan Anda!        ");
         System.out.println("================================================");
-
         input.close();
     }
 }
