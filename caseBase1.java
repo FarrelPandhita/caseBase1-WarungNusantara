@@ -6,9 +6,10 @@ public class caseBase1 {
 
         // Variabel ini dideklarasikan di luar loop agar nilainya tidak ter-reset.
         int hargaSubtotal = 0;
-        String detailPesanan = ""; // String untuk menyimpan semua deta il pesanan.
+        String detailPesanan = ""; // String untuk menyimpan semua detail pesanan.
         String checkLanjut = "";
-        int jumlahPesanan=0;
+        int jumlahPesanan = 0; // Ini akan menjadi total semua item untuk biaya bungkus
+
 
         do {
             String menu = """
@@ -26,22 +27,27 @@ public class caseBase1 {
             int kodePesanan = input.nextInt();
             if (kodePesanan < 1 || kodePesanan > 5) {
                 System.out.println("\nKode pesanan tidak valid. Harap masukkan angka antara 1 dan 5.\n");
-                input.nextLine();
+
                 continue; // Mengulang loop dari awal
             }
             System.out.print("Silahkan masukkan jumlah pesanan yang diinginkan: ");
-            jumlahPesanan += input.nextInt();
-            if(jumlahPesanan<=0){
+            // Buat variabel baru untuk menampung jumlah per item
+            int jumlahItemSaatIni = input.nextInt();
+
+            if(jumlahItemSaatIni <= 0){
                 System.out.println("Jumlah Pesanan tidak valid! ");
                 System.out.println(); // Merapikan output
                 continue;
             }
             input.nextLine(); // Membersihkan buffer
 
+            //  Akumulasikan jumlah total pesanan setelah validasi
+            jumlahPesanan += jumlahItemSaatIni;
+
             String namaMenu = "";
             int hargaSatuan = 0;
 
-            // Menentukan nama menu dan harga berdasarkan kode dan langsung menambahkannya ke total
+            // Menentukan nama menu dan harga berdasarkan kode
             switch (kodePesanan) {
                 case 1:
                     namaMenu = "Nasi Goreng Spesial";
@@ -64,13 +70,14 @@ public class caseBase1 {
                     hargaSatuan = 7000;
                     break;
                 default:
+                    // Meskipun sudah ada pengecekan di atas, ini sebagai pengaman
                     System.out.println("Maaf, kode pesanan tidak tersedia.");
                     continue;
             }
 
-            // Akumulasi harga dan detail pesanan
-            hargaSubtotal += hargaSatuan * jumlahPesanan; // menggunakan += agar dapat menambahkan dari value perhitungan sebelumnya, bukan menimpanya
-            detailPesanan += namaMenu + " x " + jumlahPesanan + "\n"; // Menambahkan pesanan ke string, bukan menimpa valuenya
+            // Gunakan jumlahItemSaatIni untuk kalkulasi subtotal dan detail pesanan
+            hargaSubtotal += hargaSatuan * jumlahItemSaatIni;
+            detailPesanan += namaMenu + " x " + jumlahItemSaatIni + "\n";
 
             System.out.println("Pesanan berhasil ditambahkan!");
             System.out.println("---------------------------------");
@@ -105,11 +112,14 @@ public class caseBase1 {
 
         // Menambah biaya bungkus
         if (takeaway.equalsIgnoreCase("y")) {
-            biayaBungkus = jumlahPesanan* 2000;
+            // Biaya bungkus dihitung dari total semua item yang dipesan
+            biayaBungkus = jumlahPesanan * 2000;
         }
 
         // Kalkulasi harga total
         double hargaTotal = hargaSubtotal - totalDiskon - promoJumat + biayaBungkus;
+        double pajak = hargaTotal * 0.1;
+        double totalPembayaran = hargaTotal + pajak;
 
         // === STRUK PEMBAYARAN ===
         System.out.println("\n\n=============== STRUK PEMBAYARAN ===============");
@@ -127,12 +137,14 @@ public class caseBase1 {
         if (biayaBungkus > 0) {
             System.out.printf("Biaya Bungkus    : +Rp%,.0f\n", biayaBungkus);
         }
+        System.out.printf("Pajak (10%%)      : +Rp%,.0f\n", pajak);
 
         System.out.println("------------------------------------------------");
-        System.out.printf("Total Pembayaran : Rp%,.0f\n", hargaTotal);
+        System.out.printf("Total Pembayaran : Rp%,.0f\n", totalPembayaran);
         System.out.println("================================================");
         System.out.println("         Terima Kasih Atas Kunjungan Anda!        ");
         System.out.println("================================================");
+
         input.close();
     }
 }
